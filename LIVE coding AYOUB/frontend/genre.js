@@ -76,6 +76,13 @@ genreForm.addEventListener("submit", function (event) {
     }
 
     setLoadingState(true);
+ 
+
+    if (data.nom.length < 2) {
+        showToast("Le nom doit contenir au moins 2 caractères.", "error");
+        setLoadingState(false);
+        return;
+    }
 
     fetch(API_URL, {
         method: "POST",

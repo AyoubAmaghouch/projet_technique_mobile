@@ -36,7 +36,7 @@ class GestionGenre
             $nouveauContenu = json_encode(
                 $genres,
             );
- // 5. Vérifier la conversion JSON
+
             if ($nouveauContenu === false) {
                 return false;
             }
