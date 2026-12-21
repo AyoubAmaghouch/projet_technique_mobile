@@ -1,10 +1,10 @@
 <?php 
 namespace App\Http\Controllers;
-use app\services\sommeservices;
-use Illuminate\contracts\View\View;
+use App\services\sommeservices;
+use Illuminate\Contracts\View\View;
 class sommecontrollers extends Controller
 {
-    public function index($x , $y): view
+    public function index($x , $y): View
     {  
         $sommeseriveces = new sommeservices();
         $sum = $sommeseriveces->calculatesum($x,$y);
