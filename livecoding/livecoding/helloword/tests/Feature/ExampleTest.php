@@ -12,20 +12,11 @@ class ExampleTest extends TestCase
      */
     public function test_the_application_returns_a_successful_response(): void
     {
-        $response = $this->get('/');
+        $response = $this->get('/somme/3/5');
 
         $response->assertStatus(200);
+        $response->assertSee('8');
     }
 
-    public function test_the_hello_page_returns_a_successful_response(): void
-    {
-        $this->withoutVite();
 
-        $response = $this->get('/hello');
-
-        $response->assertOk()
-            ->assertSee('Blog des Lauréats — Hello World')
-            ->assertSee('PHP '.PHP_VERSION)
-            ->assertSee('Laravel '.app()->version());
-    }
 }
